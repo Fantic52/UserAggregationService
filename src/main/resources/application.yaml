@@ -1,0 +1,25 @@
+spring.application.name: UserAggregatingService
+
+application:
+  db:
+    data-sources:
+      - name: data-base-1
+        url: jdbc:postgresql://localhost:5432/user-db-one
+        table: users
+        user: testuser
+        password: testpass
+        mapping:
+          id: user_id
+          username: login
+          name: first_name
+          surname: last_name
+      - name: data-base-2
+        url: jdbc:postgresql://localhost:5433/user-db-two
+        table: user_table
+        user: testuser
+        password: testpass
+        mapping:
+          id: ldap_login
+          username: ldap_login
+          name: name
+          surname: surname
